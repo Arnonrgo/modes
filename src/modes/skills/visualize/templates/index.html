@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{TITLE}}</title>
+<!-- Shared chrome — lives in memory-bank/docs/_assets/v2/. NEVER edit or inline. -->
+<link rel="stylesheet" href="../_assets/v2/style.css" />
+</head>
+<body>
+<div class="doc">
+
+  <!-- ================== TITLE BLOCK ==================
+       Status banner is optional but cheap: one terse line, mutable, sitting
+       above everything. Variants: (default = in flight) / .done / .dead.
+         <div class="status done"><b>Note</b> POC is done - now a real project</div>
+         <div class="status dead"><b>Note</b> Replaced by v2</div>
+       Drop the whole div for a brand-new doc. -->
+  <header class="top">
+    <h1 class="doctitle">{{TITLE}}</h1>
+    <div class="status"><b>Note</b> {{one-line status — delete this div if there isn't one}}</div>
+    <div class="metastrip">
+      <div><div class="k">Creator</div><div class="v">{{AUTHOR}}</div></div>
+      <div><div class="k">Created</div><div class="v">{{DATE}}</div></div>
+      <div><div class="k">Last updated</div><div class="v">{{DATE}}</div></div>
+    </div>
+  </header>
+
+  <!-- ================== UNHEADED LEAD-IN ==================
+       Every source document opens with context BEFORE the first heading. Say why
+       this matters and what pressure forces the work. Do not title this. Land any
+       load-bearing number in a <span class="metric">…</span>. -->
+  <div class="preamble">
+    <p>{{2-3 paragraphs of context. What changed, what breaks, why now.}}</p>
+  </div>
+
+  <!-- The thesis. `.thesis.q` = the problem as a question with a bold tail;
+       `.thesis` alone = the answer, stated without a terminal period. Use one
+       or both, once each. This is the spine of the document. -->
+  <div class="thesis q">{{How do we …, <b>without …?</b>}}</div>
+
+  <!-- ================== BODY ==================
+       Sentence-case headings, unnumbered, at most h2 → h3 → h4. Pick a skeleton
+       from SKILL.md. Alternatives are the body, not a comparison table — see
+       templates/snippets.md for the option block, and templates/voice.md before
+       writing a single sentence of prose. -->
+  <h2>{{Options}}</h2>
+  <p class="bridge">{{One line carrying the reader in.}}</p>
+
+  <div class="option">
+    <h3>{{Option name}}</h3>
+    <p><span class="leadin">{{Option name}}</span> - {{repeat the heading verbatim as the
+    bold lead-in, then explain it. Steelman it before you knock it down.}}</p>
+    <div class="pointlist cons">
+      <div class="lbl">cons</div>
+      <ul><li>{{…}}</li><li>{{…}}</li></ul>
+    </div>
+  </div>
+
+  <h2>{{How this works}}</h2>
+  <p>{{Refer to the diagram as "below" — never "Figure 1".}}</p>
+  <figure>
+    <pre class="mermaid">
+flowchart LR
+  A["Service (current)"] --> B["Cilium (traffic mirroring)"]
+  B --> S[("Store")]
+  classDef ours fill:#e7f1fa,stroke:#1971c2,color:#0A0F25
+  classDef store fill:#f5e9f8,stroke:#9c36b5,color:#0A0F25
+  class A,B ours
+  class S store
+</pre>
+    <figcaption>{{An explanatory sentence or two — what the reader should notice,
+    not a restatement of the title. Delete the caption entirely if the prose
+    already said it.}}</figcaption>
+  </figure>
+
+  <!-- Consequences and admitted costs are first-class. Include them whenever a
+       decision is being made; a doc that only lists upside is not in this style. -->
+  <div class="consequences">
+    <div class="hd">Consequences</div>
+    <p>{{What this buys, and what it costs.}}</p>
+  </div>
+
+  <!-- ================== TERMINOLOGY — LAST ==================
+       Only the contested words. Skip the section if nothing is contested. -->
+  <h2>Terminology</h2>
+  <dl class="terms">
+    <dt>{{term}}</dt><dd>{{gloss, and why this word rather than a more generic one}}</dd>
+  </dl>
+
+  <footer>
+    <div>{{TITLE}}</div>
+    <div>Derived summary &mdash; not a source of truth.</div>
+  </footer>
+
+</div>
+<div id="totop">&#8593;</div>
+
+<!-- Runtime. Order matters: mermaid first, then app.js. NEVER inline. -->
+<script defer src="../_assets/v2/mermaid.min.js"></script>
+<script defer src="../_assets/v2/app.js"></script>
+</body>
+</html>

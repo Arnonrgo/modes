@@ -1,0 +1,16 @@
+{
+  "name": "modes",
+  "displayName": "Modes",
+  "description": "A focused AI development framework with Plan, Execute, and Review modes, plus specialized skills for code review, testing, metrics, and documentation",
+  "version": "3.2.0",
+  "author": {
+    "name": "arnonrgo"
+  },
+  "homepage": "https://github.com/arnonrgo/modes",
+  "repository": "https://github.com/arnonrgo/modes",
+  "license": "MIT",
+  "keywords": ["modes", "plan", "execute", "review", "framework", "ai-development"],
+  "rules": "./rules/",
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

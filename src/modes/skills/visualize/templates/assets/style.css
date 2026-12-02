@@ -1,0 +1,286 @@
+/* ============================================================================
+   Visualize chrome — working-doc / semi-formal register.
+   Derived from the author's own docs (working papers, architecture docs,
+   SOA Patterns manuscript).
+
+   Design rules encoded here, so you don't have to rediscover them:
+     - Single wide column. No sidebar, no numbered sections, no ToC furniture.
+     - Headings are sentence case, unnumbered, ≤3 levels. Size carries hierarchy.
+     - Colour in diagrams is SEMANTIC (ours / external / added / blocked /
+       planned), never decorative.
+     - Figures are unframed and full-column with a cream backing; captions are
+       explanatory sentences, not "Figure 1." labels, and are optional.
+     - Trade-offs and consequences get real components, comparison matrices
+       do not — options are prose + a lowercase `cons` block.
+     - No stat tiles, no badge pills, no gradient logos. That furniture is not
+       in any of the source documents.
+   ========================================================================== */
+
+:root{
+  /* --- surface & ink (near-black navy) --- */
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --ink:#0A0F25;
+  --body:#23283c;
+  --muted:#5b6070;
+  --faint:#8D919F;
+  --line:#e6e8ef;
+  --line-strong:#cfd3de;
+
+  /* --- diagram node family --- */
+  --node:#DEE1EB;
+  --node-border:#0A0F25;
+  --band-1:#EEF0F5;
+  --band-2:#DFE2EB;
+  --band-3:#D1D5E2;
+
+  /* --- semantic palette: Open Color, i.e. Excalidraw's defaults ---
+     Same values the author's Excalidraw diagrams use, so hand-drawn Mermaid
+     output and pasted Excalidraw exports sit side by side without clashing. */
+  --ours:#1971c2;        --ours-soft:#e7f1fa;      /* our service / internal flow */
+  --added:#2f9e44;       --added-soft:#e9f5ec;     /* newly added path           */
+  --blocked:#e03131;     --blocked-soft:#fceaea;   /* blocked / the problem      */
+  --store:#9c36b5;       --store-soft:#f5e9f8;     /* datastore                  */
+  --external:#e8590c;    --external-soft:#fdede3;  /* external / 3rd party       */
+  --planned:#8D919F;     --planned-soft:#f1f2f5;   /* planned / speculative      */
+
+  /* --- doc accents --- */
+  --cream:#FFF4CB;       /* backing behind image blocks        */
+  --sage:#D8E0CB;        /* highlight on a load-bearing number */
+  --gold:#c99a2e;        /* underline under that highlight     */
+
+  --radius:10px;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+  /* Prefers the real faces if installed; degrades to a geometric sans. */
+  --sans:Figtree,"Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:Poppins,"Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --hand:"Bradley Hand","Chalkboard SE","Segoe Print","Comic Sans MS",cursive;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font-family:var(--sans);font-size:16.5px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--ours);text-decoration:none;border-bottom:1px solid #b9d3ea}
+a:hover{border-bottom-color:var(--ours)}
+
+/* --- single column, generous right margin like the source docs -------------- */
+.doc{max-width:840px;margin:0 auto;padding:0 clamp(20px,5vw,40px) 140px}
+
+/* ============================= title block ================================= */
+header.top{padding:64px 0 6px}
+h1.doctitle{
+  font-family:var(--display);font-weight:700;font-size:clamp(28px,4.4vw,38px);
+  line-height:1.16;letter-spacing:-.4px;color:var(--ink);margin:0 0 14px;
+}
+h1.doctitle .star{color:#e9b104;font-weight:400;font-size:.68em;vertical-align:.18em;margin-left:6px}
+
+/* Mutable one-line status banner. Terse by design: "NOTE: Replaced by v2". */
+.status{
+  display:block;margin:0 0 18px;padding:9px 14px;border-radius:8px;
+  background:var(--cream);border:1px solid #f0e3ab;
+  font-size:14.5px;color:#5d4d16;
+}
+.status b{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:#7a6520;margin-right:7px}
+.status.done{background:var(--added-soft);border-color:#c6e6cf;color:#1c5c2c}
+.status.done b{color:#2f7d42}
+.status.dead{background:var(--planned-soft);border-color:var(--line-strong);color:#4c5162}
+.status.dead b{color:var(--muted)}
+
+/* Creator / Created / Last updated */
+.metastrip{display:flex;flex-wrap:wrap;gap:0 34px;padding:14px 0 0;
+  border-top:1px solid var(--line);margin-top:4px}
+.metastrip div{min-width:118px}
+.metastrip .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--faint);font-weight:600}
+.metastrip .v{font-size:14px;color:var(--body);margin-top:2px}
+
+/* ============================ text & headings ==============================
+   Unnumbered, sentence case. Only size separates the levels. */
+h2{font-family:var(--display);font-weight:600;font-size:clamp(21px,2.7vw,26px);
+  color:var(--ink);letter-spacing:-.25px;margin:52px 0 10px;line-height:1.25}
+h3{font-family:var(--display);font-weight:600;font-size:18px;color:var(--ink);
+  margin:34px 0 8px;letter-spacing:-.15px}
+h4{font-weight:700;font-size:15.5px;color:var(--ink);margin:24px 0 6px}
+p{margin:14px 0}
+strong{font-weight:700;color:var(--ink)}
+em{font-style:italic}
+code{font-family:var(--mono);font-size:.85em;background:#f2f4f8;color:#2f3346;
+  padding:1.5px 5px;border-radius:5px;border:1px solid #e4e7ef}
+ul,ol{margin:12px 0;padding-left:23px}
+li{margin:6px 0}
+li::marker{color:var(--faint)}
+hr.soft{border:none;border-top:1px solid var(--line);margin:34px 0}
+
+/* Unheaded lead-in: every source doc opens with context before any heading. */
+.preamble{font-size:17.5px;line-height:1.6}
+.preamble>p:first-child{margin-top:6px}
+
+/* Sentence that carries the reader into the next section, outside any heading. */
+.bridge{color:var(--muted);font-size:16px;margin:26px 0 0}
+
+/* ============================== the thesis =================================
+   Signature move. `.thesis` = the solution statement, deliberately no terminal
+   period. `.thesis.q` = the problem restated as a question with a bold tail. */
+.thesis{
+  margin:24px 0;padding:16px 22px;border-left:3px solid var(--ink);
+  background:#fafbfd;font-size:17.5px;line-height:1.55;color:var(--ink);
+}
+.thesis.q{border-left-color:var(--ours);background:var(--ours-soft)}
+.thesis b{font-weight:700}
+
+/* ======================== options / trade-offs ==============================
+   Alternatives ARE the body. Each option is a heading whose text repeats as the
+   bold lead-in of its own first paragraph, then a verdict, then a cons block. */
+.option{margin:30px 0 0;padding-top:2px}
+.option>p:first-of-type{margin-top:6px}
+.leadin{font-weight:700;color:var(--ink)}
+
+/* Lowercase label + bullets — "cons", "challenges", "advantages". */
+.pointlist{margin:14px 0}
+.pointlist>.lbl{font-size:13px;color:var(--muted);font-weight:600;
+  letter-spacing:.02em;margin-bottom:2px}
+.pointlist ul{margin:4px 0 0}
+.pointlist li{margin:5px 0}
+.pointlist.cons>.lbl{color:#a8323a}
+.pointlist.pros>.lbl{color:#2f7d42}
+
+/* A verdict that kills an option. Quiet, not alarming. */
+.verdict{margin:14px 0;padding:12px 16px;border-left:3px solid var(--blocked);
+  background:var(--blocked-soft);font-size:15.5px;color:#6d2222}
+.verdict.keep{border-left-color:var(--added);background:var(--added-soft);color:#1c5c2c}
+
+/* Consequences of a decision — first-class, per the anti-pattern schema. */
+.consequences{margin:20px 0;padding:16px 18px;border:1px solid var(--line);
+  border-left:3px solid var(--store);border-radius:0 var(--radius) var(--radius) 0;
+  background:#fdfbfe}
+.consequences .hd{font-family:var(--display);font-weight:600;font-size:15px;
+  color:var(--ink);margin-bottom:4px}
+
+/* Known Exceptions / cost admission — where you concede you shipped it anyway. */
+.exceptions{margin:20px 0;padding:14px 17px;border:1px dashed var(--line-strong);
+  border-radius:var(--radius);background:#fcfcfd;font-size:15.5px;color:var(--muted)}
+.exceptions .hd{font-weight:700;color:var(--ink);font-size:15px;margin-bottom:3px}
+
+/* Side note / caveat that doesn't fit the main flow — "As a side note…". */
+.aside{margin:22px 0;padding:14px 18px;border-radius:var(--radius);
+  background:#f7f8fa;border:1px solid var(--line);font-size:15.5px;color:var(--muted)}
+.aside .hd{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--faint);font-weight:700;margin-bottom:4px}
+
+/* Inline uncertainty, left in place rather than hoisted to an Open Questions
+   section: <span class="hedge">- not sure we need it here</span> */
+.hedge{color:var(--faint);font-style:italic}
+
+/* A load-bearing number: sage highlight + gold underline. */
+.metric{background:var(--sage);border-bottom:2px solid var(--gold);
+  padding:0 3px;border-radius:2px;color:#25301c;font-weight:500}
+
+/* Parenthetical cross-reference — "(see the Reservation pattern below)". */
+.xref{color:var(--ours);border-bottom:1px solid #b9d3ea}
+
+/* Coined or soft term. Renders the scare quotes so you don't hand-type them. */
+.coined::before{content:"\201C"} .coined::after{content:"\201D"}
+.coined{color:var(--ink)}
+
+/* ================================ figures ==================================
+   Full-column, unframed, cream backing. Captions are explanatory and OPTIONAL —
+   the working docs have none and refer to the diagram as "below" in prose. */
+figure{margin:28px 0;padding:18px 14px 14px;background:var(--cream);
+  border-radius:var(--radius);overflow:hidden}
+figure.plain{background:#fafbfd;border:1px solid var(--line)}
+figure svg{display:block;width:100%;height:auto}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{font-size:13.6px;color:#6a5f34;line-height:1.5;margin-top:12px;
+  padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+figure.plain figcaption{color:var(--muted);border-top-color:var(--line)}
+figcaption b{color:var(--ink)}
+
+/* Legend — only when line style or shape carries meaning. */
+.legend{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:12.5px;
+  color:var(--muted);margin:12px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:13px;height:13px;border-radius:3px;display:inline-block;
+  border:1px solid rgba(0,0,0,.18)}
+.legend i.ours{background:var(--ours-soft);border-color:var(--ours)}
+.legend i.added{background:var(--added-soft);border-color:var(--added)}
+.legend i.blocked{background:var(--blocked-soft);border-color:var(--blocked)}
+.legend i.store{background:var(--store-soft);border-color:var(--store)}
+.legend i.external{background:var(--external-soft);border-color:var(--external)}
+.legend i.planned{background:var(--planned-soft);border-color:var(--planned);border-style:dashed}
+
+/* ================================= tables ==================================
+   Sparingly. The quality-attribute utility tree is the one table that recurs;
+   `.qa` renders its indent staircase; `.data` is the other shape, for measured
+   results. Do not build comparison matrices. */
+.tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel)}
+th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:#f5f6fa;color:var(--muted);font-size:11.5px;text-transform:uppercase;
+  letter-spacing:.06em;font-weight:700}
+tbody tr:last-child td{border-bottom:none}
+table.qa td:first-child,table.qa td:nth-child(2){color:var(--ink);font-weight:600;white-space:nowrap}
+table.qa td.scn{color:var(--body)}
+.num{font-variant-numeric:tabular-nums}
+/* `.data` is for measured results (latencies, counts, costs). Numeric cells
+   take `.num` and right-align. Never for comparing options. */
+table.data td:first-child{color:var(--ink);font-weight:600}
+table.data th.num,table.data td.num{text-align:right}
+
+/* Terminology, last section. `Term - gloss`, defining only contested words.
+   Rendered inline, the way the source docs write it, not as a stacked list. */
+dl.terms{margin:18px 0}
+dl.terms dt{display:inline;font-weight:700;color:var(--ink)}
+dl.terms dt::after{content:" \2013";color:var(--faint);font-weight:400}
+dl.terms dd{display:inline;margin:0;color:var(--body)}
+dl.terms dd::before{content:"\00a0"}
+dl.terms dd::after{content:"";display:block;margin-bottom:14px}
+
+/* ========================= borrowed evidence ================================
+   The argument habit from the fallacies paper: don't do the arithmetic
+   yourself, block-quote someone who did, then gloss it in one sentence. */
+blockquote.ev{margin:20px 0;padding:4px 0 4px 20px;border-left:2px solid var(--line-strong);
+  font-style:italic;color:var(--muted);font-size:15.5px}
+blockquote.ev p{margin:8px 0}
+blockquote.ev strong{font-style:normal}
+.cite{font-family:var(--mono);font-size:11.5px;color:var(--ours);white-space:nowrap}
+
+/* References — inline bracket keys resolve here. */
+ol.refs,ul.refs{list-style:none;padding-left:0;margin:16px 0;font-size:14px}
+ul.refs li,ol.refs li{display:flex;gap:12px;margin:9px 0;color:var(--muted)}
+ul.refs .cite,ol.refs .cite{flex:0 0 auto;min-width:92px}
+
+/* ============================ mermaid + footer ============================== */
+.mermaid{display:flex;justify-content:center;margin:0;min-height:36px}
+.mermaid svg{max-width:100%;height:auto}
+/* Flipping SKETCH_TEXT in app.js adds .sketch-text to <html>. */
+html.sketch-text .mermaid svg text,
+html.sketch-text .mermaid svg .nodeLabel,
+html.sketch-text .mermaid svg .edgeLabel{font-family:var(--hand)!important}
+
+footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  color:var(--faint);font-size:13px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:12px}
+
+#totop{position:fixed;right:20px;bottom:22px;width:38px;height:38px;border-radius:50%;
+  background:#fff;border:1px solid var(--line-strong);color:var(--muted);
+  display:none;align-items:center;justify-content:center;cursor:pointer;
+  font-size:16px;box-shadow:0 2px 10px rgba(10,15,37,.10);z-index:40}
+#totop.on{display:flex}
+#totop:hover{color:var(--ink);border-color:var(--faint)}
+
+@media(max-width:700px){
+  .doc{padding:0 18px 90px}
+  .metastrip{gap:0 20px}
+  h1.doctitle{font-size:26px}
+}
+@media print{
+  #totop{display:none!important}
+  figure{break-inside:avoid;background:#fff;border:1px solid var(--line)}
+  .doc{max-width:none}
+  a{border-bottom:none;color:var(--ink)}
+}

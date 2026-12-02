@@ -1,0 +1,19 @@
+{
+  "name": "modes",
+  "owner": {
+    "name": "arnonrgo"
+  },
+  "metadata": {
+    "description": "Modes: A focused AI development framework with Plan, Execute, and Review modes"
+  },
+  "plugins": [
+    {
+      "name": "modes",
+      "source": "./src/modes/",
+      "description": "3-mode AI development framework (Plan/Execute/Review) with language-specific skills",
+      "version": "3.2.0",
+      "keywords": ["modes", "plan", "execute", "review", "framework"],
+      "category": "development-workflows"
+    }
+  ]
+}

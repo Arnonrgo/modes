@@ -1,0 +1,9 @@
+{
+  "name": "refactor-backends",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ts-morph": "^24.0.0",
+    "typescript": "^5.0.0"
+  }
+}
